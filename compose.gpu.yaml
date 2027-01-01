@@ -1,0 +1,18 @@
+# 選用：有 NVIDIA 顯示卡的 Windows 電腦才需要。由 start.cmd 自動套用，說明見 docs/GPU.md
+x-gpu: &gpu
+  build:
+    context: ./backend
+    target: gpu
+  image: fitness-agent-backend:phase0-gpu
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: 1
+            capabilities: [gpu]
+
+services:
+  backend: *gpu
+  analyze: *gpu
+  test: *gpu

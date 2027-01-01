@@ -1,0 +1,57 @@
+# Windows 與 macOS 共用。不寫死平台，由各自的 Docker Desktop 選擇原生架構。
+name: fitness-agent
+
+x-analysis: &analysis
+  build: ./backend
+  image: fitness-agent-backend:phase0
+  volumes:
+    - ./data/input:/data/input
+    - ./data/output:/data/output
+    - ./data/models:/models
+
+services:
+  # 網頁：http://localhost:3300 。只開放給本機，同一個 Wi-Fi 的其他裝置連不到
+  frontend:
+    build: ./frontend
+    image: fitness-agent-frontend:phase0
+    ports: ["127.0.0.1:3300:3000"]
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # API 文件：http://localhost:8300/docs
+  backend:
+    <<: *analysis
+    ports: ["127.0.0.1:8300:8000"]
+    init: true
+    # 比命令列與測試多掛資料庫與主金鑰，測試碰不到使用者的紀錄與金鑰
+    volumes:
+      - ./data/input:/data/input
+      - ./data/output:/data/output
+      - ./data/models:/models
+      - ./data/db:/data/db
+      - ./data/secrets:/data/secrets
+    # 選用：.env 裡的 Gemini 金鑰。沒有設定時，可以在「AI 設定」頁輸入
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_API_ENDPOINT: ${GEMINI_API_ENDPOINT:-}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+
+  # 單次腳本：docker compose run --rm analyze <子指令>
+  analyze:
+    <<: *analysis
+    profiles: ["tools"]
+    entrypoint: ["python", "-m", "fitness_poc.cli"]
+    command: ["--help"]
+
+  # 自動測試：docker compose run --rm test
+  test:
+    <<: *analysis
+    profiles: ["tools"]
+    entrypoint: ["python", "-m", "pytest", "-p", "no:cacheprovider"]
+    command: ["-q"]

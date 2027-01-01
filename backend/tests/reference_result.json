@@ -1,0 +1,158 @@
+{
+ "machine": "Windows 11 x64，Docker linux/amd64，純 CPU",
+ "phases": {
+  "reference": {
+   "start_s": 1.167,
+   "pull_end_s": 2.2,
+   "peak_s": 2.367,
+   "return_start_s": 2.433,
+   "end_s": 3.267
+  },
+  "user": {
+   "start_s": 0.7173,
+   "pull_end_s": 1.5847,
+   "peak_s": 1.8516,
+   "return_start_s": 2.0684,
+   "end_s": 3.136
+  }
+ },
+ "metrics": {
+  "time_pull": [
+   1.03,
+   0.87
+  ],
+  "time_hold": [
+   0.23,
+   0.48
+  ],
+  "time_return": [
+   0.83,
+   1.07
+  ],
+  "time_total": [
+   2.1,
+   2.42
+  ],
+  "peak_right_elbow_height": [
+   -26.3,
+   -46.9
+  ],
+  "peak_right_elbow_out": [
+   44.8,
+   27.4
+  ],
+  "peak_right_wrist_height": [
+   14.0,
+   -5.1
+  ],
+  "peak_right_wrist_out": [
+   37.4,
+   41.6
+  ],
+  "peak_right_elbow_flexion": [
+   130.6,
+   130.8
+  ],
+  "peak_left_elbow_height": null,
+  "peak_left_elbow_out": null,
+  "peak_left_wrist_height": null,
+  "peak_left_wrist_out": null,
+  "peak_left_elbow_flexion": null,
+  "peak_elbow_height_gap": null,
+  "peak_wrist_height_gap": null,
+  "peak_shoulder_gap": [
+   4.4,
+   1.0
+  ],
+  "peak_head_height": [
+   45.1,
+   45.7
+  ],
+  "range_right_elbow_height": [
+   68.8,
+   92.5
+  ],
+  "range_right_elbow_out": [
+   27.7,
+   29.0
+  ],
+  "range_right_wrist_height": [
+   70.9,
+   100.2
+  ],
+  "range_right_wrist_out": [
+   22.9,
+   18.0
+  ],
+  "range_right_elbow_flexion": [
+   93.3,
+   106.0
+  ],
+  "range_left_elbow_height": null,
+  "range_left_elbow_out": null,
+  "range_left_wrist_height": null,
+  "range_left_wrist_out": null,
+  "range_left_elbow_flexion": null,
+  "range_head_height": [
+   5.3,
+   16.9
+  ],
+  "path_拉_right_elbow_height": [
+   -19.2,
+   -36.4
+  ],
+  "path_拉_right_elbow_out": [
+   48.3,
+   37.8
+  ],
+  "path_拉_right_wrist_height": [
+   20.7,
+   4.8
+  ],
+  "path_拉_right_wrist_out": [
+   18.0,
+   28.2
+  ],
+  "path_拉_right_elbow_flexion": [
+   52.8,
+   38.9
+  ],
+  "path_拉_shoulder_gap": [
+   8.2,
+   -2.0
+  ],
+  "path_拉_head_height": [
+   42.8,
+   32.5
+  ],
+  "path_回程_right_elbow_height": [
+   -20.0,
+   -38.8
+  ],
+  "path_回程_right_elbow_out": [
+   47.5,
+   37.5
+  ],
+  "path_回程_right_wrist_height": [
+   68.0,
+   85.4
+  ],
+  "path_回程_right_wrist_out": [
+   15.9,
+   34.8
+  ],
+  "path_回程_right_elbow_flexion": [
+   63.3,
+   40.8
+  ],
+  "path_回程_shoulder_gap": [
+   7.6,
+   -0.9
+  ],
+  "path_回程_head_height": [
+   42.3,
+   36.2
+  ],
+  "disabled_trunk_lean": null
+ }
+}

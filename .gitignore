@@ -1,0 +1,23 @@
+# 私人影片、分析產物、模型快取
+/data/
+# 金鑰與本機設定
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# 影片一律不進版控
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.trc
+*.mot
+# 建置產物
+__pycache__/
+.pytest_cache/
+*.pyc
+node_modules/
+.next/
+.DS_Store

@@ -1,0 +1,52 @@
+[project]
+name = "fitness-poc"
+version = "0.1.0"
+description = "Phase 0：雙影片動作比較的技術驗證（純 CPU、無桌面視窗）"
+requires-python = "==3.11.*"
+dependencies = [
+    # 姿態、追蹤、角度、插值與濾波都由 Sports2D 流程負責
+    "sports2d==0.8.35",
+    "pose2sim==0.10.51",
+    "rtmlib==0.0.16",
+    # 時間戳核對（Sports2D 本身也依賴 PyAV）
+    "av",
+    # 影像處理。容器沒有桌面，改用 headless 版
+    "opencv-python-headless>=4.13,<5",
+    # 動作對齊
+    "tslearn==0.11.0",
+    # 最小 API
+    "fastapi",
+    "uvicorn",
+    "python-multipart",
+    # 本機資料庫與版本升級
+    "sqlalchemy>=2.0,<3",
+    "alembic",
+    # 外部 AI：連線與金鑰加密
+    "httpx",
+    "cryptography",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+# 只鎖定兩種目標容器架構，不替 macOS／Windows 原生環境解析
+environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'linux' and platform_machine == 'aarch64'",
+]
+# 以下套件是 Sports2D／Pose2Sim 宣告的依賴，但本流程（2D 姿態與角度）不會匯入。
+# opensim 沒有 linux/arm64 套件，不排除就無法在 Apple Silicon 安裝。
+# opencv-python／contrib 會和 headless 版互相覆蓋 cv2，並要求桌面圖形函式庫。
+override-dependencies = [
+    "opensim ; sys_platform == 'never'",
+    "PySide6-essentials ; sys_platform == 'never'",
+    "caliscope ; sys_platform == 'never'",
+    "bvhsdk ; sys_platform == 'never'",
+    "mpl-interactions ; sys_platform == 'never'",
+    "ipython ; sys_platform == 'never'",
+    "openvino-telemetry ; sys_platform == 'never'",
+    "opencv-python ; sys_platform == 'never'",
+    "opencv-contrib-python ; sys_platform == 'never'",
+]

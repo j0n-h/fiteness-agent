@@ -1,0 +1,10 @@
+{
+  "note": "逐格目視標記（秒），由開發時的 AI 助理完成，尚待使用者複核。起點＝器材開始移動，頂點＝離預備姿勢最遠，結束＝器材停止移動。seen_before_tuning 為 false 的兩筆是先標記、後看程式結果。",
+  "target_s": 0.2,
+  "reps": [
+    {"file": "sample_press.webm", "view": "back", "range": [0.9, 3.6], "start": 1.12, "peak": 2.35, "end": 3.43, "seen_before_tuning": true},
+    {"file": "variant_pulldown_rep.mp4", "view": "back", "range": [null, null], "start": 0.58, "peak": 1.85, "end": null, "seen_before_tuning": true, "comment": "影片在回到定位前就結束，結束點無法標記"},
+    {"file": "sample_press.webm", "view": "back", "range": [3.6, 6.87], "start": 4.10, "peak": 5.38, "end": 6.65, "seen_before_tuning": false},
+    {"file": "sample_row.webm", "view": "front", "range": [1.2, 3.6], "start": 1.55, "peak": 2.20, "end": 3.40, "seen_before_tuning": false}
+  ]
+}
